@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RigForge - Interactive PC Builder</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="logo">
+      <i class="fa-solid fa-microchip"></i>
+      <span>Rig<strong>Forge</strong></span>
+    </div>
+    <nav class="nav-links">
+      <button class="nav-btn active" onclick="switchTab('builder')"><i class="fa-solid fa-wrench"></i> PC Builder</button>
+      <button class="nav-btn" onclick="switchTab('catalog')"><i class="fa-solid fa-boxes-stacked"></i> Catalog</button>
+    </nav>
+  </header>
+
+  <main class="container">
+    <!-- BUILDER TAB -->
+    <section id="builder-tab" class="tab-content active">
+      <div class="builder-layout">
+        <!-- Component Selection Column -->
+        <div class="parts-selector">
+          <h2>Select Components</h2>
+          
+          <div class="component-card" data-category="cpu">
+            <div class="comp-header">
+              <span class="comp-type"><i class="fa-solid fa-microchip"></i> CPU</span>
+              <span class="selected-name" id="selected-cpu-name">Not Selected</span>
+            </div>
+            <select id="cpu-select" class="comp-dropdown" onchange="updateBuild('cpu', this.value)">
+              <option value="">-- Choose CPU --</option>
+            </select>
+          </div>
+
+          <div class="component-card" data-category="mobo">
+            <div class="comp-header">
+              <span class="comp-type"><i class="fa-solid fa-circuit-board"></i> Motherboard</span>
+              <span class="selected-name" id="selected-mobo-name">Not Selected</span>
+            </div>
+            <select id="mobo-select" class="comp-dropdown" onchange="updateBuild('mobo', this.value)">
+              <option value="">-- Choose Motherboard --</option>
+            </select>
+          </div>
+
+          <div class="component-card" data-category="gpu">
+            <div class="comp-header">
+              <span class="comp-type"><i class="fa-solid fa-tv"></i> Graphics Card (GPU)</span>
+              <span class="selected-name" id="selected-gpu-name">Not Selected</span>
+            </div>
+            <select id="gpu-select" class="comp-dropdown" onchange="updateBuild('gpu', this.value)">
+              <option value="">-- Choose GPU --</option>
+            </select>
+          </div>
+
+          <div class="component-card" data-category="ram">
+            <div class="comp-header">
+              <span class="comp-type"><i class="fa-solid fa-memory"></i> RAM</span>
+              <span class="selected-name" id="selected-ram-name">Not Selected</span>
+            </div>
+            <select id="ram-select" class="comp-dropdown" onchange="updateBuild('ram', this.value)">
+              <option value="">-- Choose RAM --</option>
+            </select>
+          </div>
+
+          <div class="component-card" data-category="psu">
+            <div class="comp-header">
+              <span class="comp-type"><i class="fa-solid fa-plug"></i> Power Supply (PSU)</span>
+              <span class="selected-name" id="selected-psu-name">Not Selected</span>
+            </div>
+            <select id="psu-select" class="comp-dropdown" onchange="updateBuild('psu', this.value)">
+              <option value="">-- Choose PSU --</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Dashboard Summary Column -->
+        <div class="builder-dashboard">
+          <div class="dash-card total-cost-card">
+            <h3>Total Price</h3>
+            <div class="price-display" id="total-price">$0</div>
+          </div>
+
+          <div class="dash-card compatibility-card">
+            <h3><i class="fa-solid fa-shield-halved"></i> Compatibility Check</h3>
+            <div id="compatibility-status" class="status-box valid">
+              <i class="fa-solid fa-circle-check"></i> Select components to start validation
+            </div>
+            <ul id="compatibility-issues" class="issue-list"></ul>
+          </div>
+
+          <div class="dash-card power-card">
+            <h3><i class="fa-solid fa-bolt"></i> Power Consumption</h3>
+            <div class="power-bar-container">
+              <div class="power-bar" id="power-bar" style="width: 0%;"></div>
+            </div>
+            <div class="power-metrics">
+              <span>Estimated Wattage: <strong id="est-wattage">0 W</strong></span>
+              <span>PSU Capacity: <strong id="psu-wattage">0 W</strong></span>
+            </div>
+          </div>
+
+          <div class="dash-card performance-card">
+            <h3><i class="fa-solid fa-gauge-high"></i> Est. Gaming FPS (1440p High)</h3>
+            <div class="fps-grid">
+              <div class="fps-item">
+                <span class="game-title">Cyberpunk 2077</span>
+                <span class="fps-val" id="fps-cyberpunk">-- FPS</span>
+              </div>
+              <div class="fps-item">
+                <span class="game-title">Call of Duty</span>
+                <span class="fps-val" id="fps-cod">-- FPS</span>
+              </div>
+              <div class="fps-item">
+                <span class="game-title">Fortnite</span>
+                <span class="fps-val" id="fps-fortnite">-- FPS</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CATALOG TAB -->
+    <section id="catalog-tab" class="tab-content">
+      <div class="catalog-header">
+        <h2>Hardware Catalog</h2>
+        <input type="text" id="catalog-search" placeholder="Search parts..." oninput="filterCatalog()" />
+      </div>
+      <div class="catalog-grid" id="catalog-container"></div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
